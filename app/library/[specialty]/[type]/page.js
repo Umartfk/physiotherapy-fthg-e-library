@@ -31,7 +31,11 @@ export default function TypePage({ params }) {
 
   useEffect(() => { if (user) load() }, [user])
 
-  async function openFile(item) {
+  async function openItem(item) {
+    if (item.link_url) {
+      window.open(item.link_url, '_blank', 'noopener')
+      return
+    }
     const w = window.open('', '_blank')
     const { data } = await supabase.storage.from('library')
       .createSignedUrl(item.file_path, 3600)
@@ -46,7 +50,7 @@ export default function TypePage({ params }) {
 
   async function remove(item) {
     if (!confirm('Delete "' + item.title + '"?')) return
-    await supabase.storage.from('library').remove([item.file_path])
+    if (item.file_path) await supabase.storage.from('library').remove([item.file_path])
     await supabase.from('resources').delete().eq('id', item.id)
     load()
   }
@@ -77,7 +81,7 @@ export default function TypePage({ params }) {
               {i.description && <div className="meta">{i.description}</div>}
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <button className="btn small" onClick={() => openFile(i)}>Open</button>
+              <button className="btn small" onClick={() => openItem(i)}>Open</button>
               {isAdmin && <button className="btn small red" onClick={() => remove(i)}>Delete</button>}
             </div>
           </div>
@@ -85,4 +89,4 @@ export default function TypePage({ params }) {
       </div>
     </>
   )
-      }
+          }
