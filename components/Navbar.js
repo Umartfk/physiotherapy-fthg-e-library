@@ -1,0 +1,26 @@
+'use client'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { supabase } from '@/lib/supabase'
+
+export default function Navbar({ profile }) {
+  const router = useRouter()
+  const isAdmin = profile && ['admin', 'super_admin'].includes(profile.role)
+
+  async function logout() {
+    await supabase.auth.signOut()
+    router.push('/')
+  }
+
+  return (
+    <div className="nav">
+      <Link href="/library" className="brand">📖 FTH Gombe Physio eLibrary</Link>
+      <div className="nav-links">
+        <Link href="/library">Home</Link>
+        {isAdmin && <Link href="/admin">Admin</Link>}
+        {profile && <span className="badge">{profile.username}</span>}
+        <button onClick={logout}>Log out</button>
+      </div>
+    </div>
+  )
+          }
