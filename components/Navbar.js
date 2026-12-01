@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase'
 export default function Navbar({ profile }) {
   const router = useRouter()
   const isAdmin = profile && ['admin', 'super_admin'].includes(profile.role)
+  const isSuper = profile && profile.role === 'super_admin'
 
   async function logout() {
     await supabase.auth.signOut()
@@ -18,9 +19,10 @@ export default function Navbar({ profile }) {
       <div className="nav-links">
         <Link href="/library">Home</Link>
         {isAdmin && <Link href="/admin">Admin</Link>}
+        {isSuper && <Link href="/admin/users">Users</Link>}
         {profile && <span className="badge">{profile.username}</span>}
         <button onClick={logout}>Log out</button>
       </div>
     </div>
   )
-          }
+        }
