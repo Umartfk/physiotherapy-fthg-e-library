@@ -116,7 +116,6 @@
     $("logoutBtn").classList.toggle("hidden",!user);
     $("adminOpen").classList.toggle("hidden",!user||role!=="admin");
   }
-  }
   $("logoutBtn").addEventListener("click",async()=>{if(supabase)await supabase.auth.signOut();user=null;role="user";await refreshUser();notify("You have logged out.");});
   $("adminOpen").addEventListener("click",()=>openModal("adminModal"));
   $("resourceForm").addEventListener("submit",async e=>{
