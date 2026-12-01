@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Physiotherapy FTHG digital library">
+  <title>Physiotherapy FTHG e-Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Physiotherapy FTHG e-Library home">
+      <span class="brand-mark">PT</span>
+      <span><strong>Physiotherapy</strong><small>FTHG e-Library</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#library">Library</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-quiet" id="loginOpen">Log in</button>
+      <button class="btn btn-primary" id="signupOpen">Create account</button>
+      <button class="btn btn-quiet hidden" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> DIGITAL KNOWLEDGE HUB</div>
+        <h1>Knowledge that<br><span>moves healthcare forward.</span></h1>
+        <p>A dedicated digital library for physiotherapy students, interns and professionals at Federal Teaching Hospital, Gombe.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#library">Explore the library <span>↗</span></a>
+          <span class="hero-note">Learn. Research. Practise.</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="book-stack">
+          <div class="book book-a"><span>CLINICAL<br>PHYSIOTHERAPY</span><i>01</i></div>
+          <div class="book book-b"><span>REHABILITATION<br>SCIENCES</span><i>02</i></div>
+          <div class="book book-c"><span>RESEARCH<br>& EVIDENCE</span><i>03</i></div>
+        </div>
+        <div class="art-label">FTH GOMBE <b>·</b> LEARNING RESOURCE</div>
+      </div>
+    </section>
+
+    <section class="stats-wrap">
+      <div class="stat"><strong id="resourceCount">—</strong><span>Library resources</span></div>
+      <div class="stat"><strong>24/7</strong><span>Access to learning</span></div>
+      <div class="stat"><strong>One hub</strong><span>For physiotherapy</span></div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">THE COLLECTION</div><h2>Explore the library</h2><p>Find textbooks, clinical guidelines, lecture notes and research materials.</p></div>
+        <button class="btn btn-outline hidden" id="adminOpen">Admin dashboard ↗</button>
+      </div>
+      <div class="toolbar">
+        <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search title, author or keyword..." aria-label="Search resources"></label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option>Orthopaedics</option><option>Neurology</option><option>Cardiopulmonary</option>
+          <option>Paediatrics</option><option>Women’s Health</option><option>Research</option><option>General</option>
+        </select>
+      </div>
+      <div class="result-line"><span id="resultCount">Showing resources</span><span>Curated for physiotherapy learning</span></div>
+      <div class="resource-grid" id="resourceGrid">
+        <div class="loading-card">Loading library resources…</div>
+      </div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>No resources found</h3><p>Try another search term or category.</p></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-icon">✳</div>
+      <div><div class="eyebrow dark-eyebrow">ABOUT THIS PROJECT</div><h2>Built for learning and better practice.</h2><p>The Physiotherapy FTHG e-Library is intended to make relevant learning resources easier to discover and access. Resources should be uploaded only where the department has permission to share them.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">PT</span><span><strong>Physiotherapy</strong><small>FTHG e-Library</small></span></a><span>Federal Teaching Hospital, Gombe</span><span>© <span id="year"></span> Physiotherapy Department</span></footer>
+
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close="authModal" aria-label="Close">×</button>
+      <div class="eyebrow dark-eyebrow">MEMBER ACCESS</div><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to your library account.</p>
+      <form id="authForm">
+        <label class="field-label" id="nameField">Full name<input id="fullName" autocomplete="name" placeholder="Your full name"></label>
+        <label class="field-label">Email address<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label class="field-label">Password<input id="password" type="password" minlength="6" required autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="btn btn-primary full-btn" id="authSubmit" type="submit">Log in</button>
+      </form>
+      <p class="switch-auth" id="authSwitch">New here? <button type="button" id="switchToSignup">Create an account</button></p>
+      <p class="form-message" id="authMessage" role="status"></p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" data-close="adminModal"></div>
+    <div class="modal-panel admin-panel">
+      <button class="modal-close" data-close="adminModal" aria-label="Close">×</button>
+      <div class="eyebrow dark-eyebrow">LIBRARY MANAGEMENT</div><h2 id="adminTitle">Add a resource</h2>
+      <p>Add a book, guideline or learning material to the catalogue.</p>
+      <form id="resourceForm">
+        <label class="field-label">Resource title<input id="resourceTitle" required placeholder="e.g. Essentials of Orthopaedics"></label>
+        <label class="field-label">Author / organisation<input id="resourceAuthor" placeholder="Author name"></label>
+        <div class="form-row">
+          <label class="field-label">Category<select id="resourceCategory"><option>General</option><option>Orthopaedics</option><option>Neurology</option><option>Cardiopulmonary</option><option>Paediatrics</option><option>Women’s Health</option><option>Research</option></select></label>
+          <label class="field-label">Year<input id="resourceYear" type="number" min="1900" max="2100" placeholder="2026"></label>
+        </div>
+        <label class="field-label">Short description<textarea id="resourceDescription" rows="3" placeholder="What is this resource about?"></textarea></label>
+        <label class="field-label">PDF file<input id="resourceFile" type="file" accept="application/pdf" required></label>
+        <button class="btn btn-primary full-btn" type="submit" id="resourceSubmit">Upload resource</button>
+      </form>
+      <p class="form-message" id="resourceMessage" role="status"></p>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+</body>
+</html>
