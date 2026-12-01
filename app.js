@@ -83,13 +83,39 @@
     if(authMode==="signup" && !result.data.session){msg.textContent="Account created. Check your email to confirm registration.";return;}
     user=result.data.user; await refreshUser(); closeModal("authModal"); notify("Signed in successfully.");
   });
-  async function refreshUser(){
+ async function refreshUser(){
     if(!supabase)return;
-    const {data}=await supabase.auth.getSession(); user=data.session?.user||null;
+
+    const {data,error}=await supabase.auth.getSession();
+
+    if(error){
+      console.error("Session error:",error);
+      return;
+    }
+
+    user=data.session?.user||null;
     role="user";
-    if(user){const {data:p}=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();role=p?.role||"user";}
-    $("loginOpen").classList.toggle("hidden",!!user);$("signupOpen").classList.toggle("hidden",!!user);
-    $("logoutBtn").classList.toggle("hidden",!user);$("adminOpen").classList.toggle("hidden",role!=="admin");
+
+    if(user){
+      const {data:p,error:profileError}=await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id",user.id)
+        .single();
+
+      if(profileError){
+        console.error("Profile error:",profileError);
+        notify("Could not verify administrator access.");
+      }else{
+        role=p?.role||"user";
+      }
+    }
+
+    $("loginOpen").classList.toggle("hidden",!!user);
+    $("signupOpen").classList.toggle("hidden",!!user);
+    $("logoutBtn").classList.toggle("hidden",!user);
+    $("adminOpen").classList.toggle("hidden",!user||role!=="admin");
+  }
   }
   $("logoutBtn").addEventListener("click",async()=>{if(supabase)await supabase.auth.signOut();user=null;role="user";await refreshUser();notify("You have logged out.");});
   $("adminOpen").addEventListener("click",()=>openModal("adminModal"));
