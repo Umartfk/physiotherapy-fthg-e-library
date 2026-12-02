@@ -17,7 +17,10 @@ export default function Home() {
       if (data.session) router.replace('/library')
     })
   }, [router])
-
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search)
+    if (p.get('mode') === 'signup') setMode('signup')
+  }, [])
   async function submit(e) {
     e.preventDefault()
     setMsg(null)
