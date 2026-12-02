@@ -60,6 +60,9 @@ export default function Landing() {
     supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session))
   }, [])
 
+  const physio = SPECIALTIES.filter((s) => s.group === 'physio')
+  const basic = SPECIALTIES.filter((s) => s.group === 'basic')
+
   return (
     <>
       <style>{CSS}</style>
@@ -99,7 +102,7 @@ export default function Landing() {
       </section>
 
       <div className="lp-stats">
-        <div className="lp-stat"><b>{SPECIALTIES.length}</b><span>Specialties</span></div>
+        <div className="lp-stat"><b>{physio.length}</b><span>Specialties</span></div>
         <div className="lp-stat"><b>{TYPES.length}</b><span>Resource types</span></div>
         <div className="lp-stat"><b>24/7</b><span>Online access</span></div>
       </div>
@@ -119,7 +122,7 @@ export default function Landing() {
         <h2>Our specialties</h2>
         <p className="lead">Browse the library by area of practice.</p>
         <div className="lp-grid">
-          {SPECIALTIES.map((s) => (
+          {physio.map((s) => (
             <div className="lp-card" key={s.slug}>
               <div className="ic">{s.icon}</div>
               <h3>{s.name}</h3>
@@ -130,8 +133,18 @@ export default function Landing() {
       </section>
 
       <section className="lp-sec">
+        <h2>Basic and medical sciences</h2>
+        <p className="lead">Supporting subjects that every physiotherapist builds on.</p>
+        <div className="lp-chips">
+          {basic.map((s) => (
+            <span className="lp-chip" key={s.slug}>{s.icon} {s.name}</span>
+          ))}
+        </div>
+      </section>
+
+      <section className="lp-sec">
         <h2>What you will find</h2>
-        <p className="lead">Every specialty has its own shelves for:</p>
+        <p className="lead">Every subject has its own shelves for:</p>
         <div className="lp-chips">
           {TYPES.map((t) => (
             <span className="lp-chip" key={t.slug}>{t.icon} {t.name}</span>
@@ -155,7 +168,7 @@ export default function Landing() {
           <div className="lp-card">
             <div className="lp-num">3</div>
             <h3>Browse and learn</h3>
-            <p>Choose a specialty, pick a resource type, and open what you need.</p>
+            <p>Choose a subject, pick a resource type, and open what you need.</p>
           </div>
         </div>
       </section>
