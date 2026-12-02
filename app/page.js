@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { SPECIALTIES, TYPES } from '@/lib/constants'
+import { GROUPS, SPECIALTIES, TYPES } from '@/lib/constants'
 
 const DESC = {
   'neuro': 'Stroke, spinal cord injury, and neurological and mental health rehabilitation.',
@@ -61,7 +61,6 @@ export default function Landing() {
   }, [])
 
   const physio = SPECIALTIES.filter((s) => s.group === 'physio')
-  const basic = SPECIALTIES.filter((s) => s.group === 'basic')
 
   return (
     <>
@@ -132,15 +131,16 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="lp-sec">
-        <h2>Basic and medical sciences</h2>
-        <p className="lead">Supporting subjects that every physiotherapist builds on.</p>
-        <div className="lp-chips">
-          {basic.map((s) => (
-            <span className="lp-chip" key={s.slug}>{s.icon} {s.name}</span>
-          ))}
-        </div>
-      </section>
+      {GROUPS.filter((g) => g.id !== 'physio').map((g) => (
+        <section className="lp-sec" key={g.id}>
+          <h2>{g.name}</h2>
+          <div className="lp-chips">
+            {SPECIALTIES.filter((s) => s.group === g.id).map((s) => (
+              <span className="lp-chip" key={s.slug}>{s.icon} {s.name}</span>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <section className="lp-sec">
         <h2>What you will find</h2>
