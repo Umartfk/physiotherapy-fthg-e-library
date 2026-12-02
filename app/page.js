@@ -64,7 +64,9 @@ export default function Home() {
   return (
     <div className="auth-wrap">
       <div className="auth-box">
-        <h1>📖 Physiotherapy eLibrary</h1>
+                <img src="/logo.png" alt="FTH Gombe logo"
+          style={{ height: 72, display: 'block', margin: '0 auto 10px' }} />
+        <h1>Physiotherapy eLibrary</h1>
         <p className="sub">Federal Teaching Hospital, Gombe</p>
         <form onSubmit={submit}>
           <label>Username</label>
