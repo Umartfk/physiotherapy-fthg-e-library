@@ -21,18 +21,19 @@ export default function Users() {
 
   async function load() {
     const { data } = await supabase.from('profiles').select('*')
+      .order('approved', { ascending: true })
       .order('created_at', { ascending: false })
     setPeople(data || [])
   }
 
   useEffect(() => { if (isSuper) load() }, [isSuper])
 
-  async function setRole(id, role) {
+  async function change(id, fields) {
     setMsg(null)
     const { data, error } = await supabase.from('profiles')
-      .update({ role }).eq('id', id).select()
+      .update(fields).eq('id', id).select()
     if (error || !data || data.length === 0) {
-      setMsg('Could not change this role.')
+      setMsg('Could not save this change.')
       return
     }
     load()
@@ -50,15 +51,22 @@ export default function Users() {
           <div className="list-item" key={p.id}>
             <div>
               <div style={{ fontWeight: 600 }}>{p.username}</div>
-              <span className="badge">{p.role}</span>
+              <span className="badge">{p.role}</span>{' '}
+              {!p.approved && <span className="badge" style={{ background: '#fef3c7', color: '#92400e' }}>pending</span>}
             </div>
             {p.id !== user.id && (
-              <div>
-                {p.role === 'user' && (
-                  <button className="btn small" onClick={() => setRole(p.id, 'admin')}>Make admin</button>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {!p.approved && (
+                  <button className="btn small" onClick={() => change(p.id, { approved: true })}>Approve</button>
+                )}
+                {p.approved && p.role === 'user' && (
+                  <>
+                    <button className="btn small" onClick={() => change(p.id, { role: 'admin', approved: true })}>Make admin</button>
+                    <button className="btn small red" onClick={() => change(p.id, { approved: false })}>Revoke</button>
+                  </>
                 )}
                 {p.role === 'admin' && (
-                  <button className="btn small red" onClick={() => setRole(p.id, 'user')}>Remove admin</button>
+                  <button className="btn small red" onClick={() => change(p.id, { role: 'user' })}>Remove admin</button>
                 )}
               </div>
             )}
@@ -67,4 +75,4 @@ export default function Users() {
       </div>
     </>
   )
-              }
+                  }
