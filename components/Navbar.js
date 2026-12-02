@@ -15,7 +15,12 @@ export default function Navbar({ profile }) {
 
   return (
     <div className="nav">
-      <Link href="/library" className="brand">📖 FTH Gombe Physio eLibrary</Link>
+      <Link href="/library" className="brand"
+        style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <img src="/logo.png" alt="FTH Gombe logo"
+          style={{ height: 36, width: 36, objectFit: 'contain' }} />
+        <span>FTH Gombe Physio eLibrary</span>
+      </Link>
       <div className="nav-links">
         <Link href="/library">Home</Link>
         {isAdmin && <Link href="/admin">Admin</Link>}
@@ -25,4 +30,4 @@ export default function Navbar({ profile }) {
       </div>
     </div>
   )
-        }
+          }
